@@ -137,7 +137,7 @@ result = client.ai_search.kimi_result(task_id=task["taskId"])
 | 👥 Facebook | `client.facebook` | 4 | 主页信息、主页帖子列表、帖子详情、帖子评论 |
 | 🛒 Amazon | `client.amazon` | 4 | 关键词搜索商品、商品详情、商品评论、竞品卖家报价 |
 | 🛒 Walmart | `client.walmart` | 4 | 关键词搜索商品、商品详情、商品评论、市场卖家报价 |
-| 🔵 微博 | `client.weibo` | 5 | 账号搜索、内容详情、用户详情、关键词搜索作品、微博热搜 |
+| 🔵 微博 | `client.weibo` | 9 | 账号搜索、内容详情、用户详情、关键词搜索作品、微博热搜、广域库（账号搜索/内容列表/正文详情/关键词搜索内容） |
 | 📰 百家号 | `client.baijiahao` | 5 | 账号搜索、作品搜索、视频详情、作品内容 html、账号信息 |
 | 💡 知乎 | `client.zhihu` | 5 | 关键词搜索作品、文章详情、评论详情、账号详情、搜索热点 |
 | 🚗 懂车帝 | `client.dongchedi` | 5 | 作品搜索、作品详情、用户作品、用户搜索、账号详情+作品列表 |
@@ -465,6 +465,19 @@ client.weibo.get_work(opus_id="5200000000000000")
 
 # 获取用户详情
 client.weibo.get_user(user_id="7799374443")
+
+# ─── 广域库 ───
+# 微博账号搜索（广域库）
+client.weibo.search_users_wide(account_name="人民日报", page=1, page_size=20)
+
+# 微博按账号获取内容列表（广域库）
+client.weibo.get_user_works_wide(uid="2382320643", page=1, size=20)
+
+# 微博按内容获取正文详情（广域库）
+client.weibo.get_work_wide(opus_id="xxx")
+
+# 微博按关键词搜索内容（广域库）
+client.weibo.search_works_wide(keyword="美食", exact_match=False, page=1, size=20, sort="综合")
 ```
 
 ### 百家号

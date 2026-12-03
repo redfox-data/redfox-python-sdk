@@ -91,3 +91,94 @@ class WeiboAPI:
             data={"userId": user_id},
             source=source,
         )
+
+    # ─── 广域库（更大覆盖范围） ──────────────────────────────
+
+    def search_users_wide(
+        self,
+        account_name: str,
+        page: int = 1,
+        page_size: int = 20,
+        source: str = "微博账号搜索（广域库）-SDK",
+    ) -> dict:
+        """
+        微博账号搜索（广域库）
+
+        通过微博账号名称短语匹配搜索账号，支持分页。
+
+        :param account_name: 微博账号名称（必填，模糊搜索关键词）
+        :param page: 页码，从 1 开始，默认 1
+        :param page_size: 每页条数，默认 20，最大 50
+        :return: 搜索结果字典，包含 total/page/pageSize/list；
+            list 元素含 uid（可用于 queryWorkList 查询作品）/nickname/fansNum 等
+        """
+        data: Dict[str, Any] = {
+            "accountName": account_name,
+            "page": page,
+            "pageSize": page_size,
+        }
+        return self._client.post("/story/api/wbAllData/searchUser", data=data, source=source)
+
+    def get_user_works_wide(
+        self,
+        uid: str,
+        page: int = 1,
+        size: int = 20,
+        source: str = "微博按账号获取内容列表（广域库）-SDK",
+    ) -> dict:
+        """
+        微博按账号获取内容列表（广域库）
+
+        通过微博用户 UID 精准匹配查询该账号的作品列表，按发布时间倒序。
+
+        :param uid: 微博用户 UID（必填，精准匹配），可从 search_users_wide 结果获取
+        :param page: 页码，从 1 开始，默认 1
+        :param size: 每页条数，默认 20，最大 50
+        :return: 内容列表字典，包含 total/page/size/list；
+            list 元素含 opusId（可用于 queryWorkDetail 查询正文）/text/publishTime 等
+        """
+        data: Dict[str, Any] = {"uid": uid, "page": page, "size": size}
+        return self._client.post("/story/api/wbAllData/queryWorkList", data=data, source=source)
+
+    def get_work_wide(self, opus_id: str, source: str = "微博按内容获取正文详情（广域库）-SDK") -> dict:
+        """
+        微博按内容获取正文详情（广域库）
+
+        通过作品 ID 精确匹配查询单条内容详情。
+
+        :param opus_id: 作品 ID（必填，即源字段 mid，列表接口返回的 opusId）
+        :return: 微博详情字典，包含 uid/opusId/mblogid/opusUrl/text/publishTime 等
+        """
+        return self._client.post(
+            "/story/api/wbAllData/queryWorkDetail", data={"opusId": opus_id}, source=source
+        )
+
+    def search_works_wide(
+        self,
+        keyword: str,
+        exact_match: bool = None,
+        page: int = 1,
+        size: int = 20,
+        sort: str = None,
+        source: str = "微博按关键词搜索内容（广域库）-SDK",
+    ) -> dict:
+        """
+        微博按关键词搜索内容（广域库）
+
+        通过关键词匹配博文内容与作者昵称，按指定方式排序，支持模糊/精准匹配。
+
+        :param keyword: 搜索关键词（必填，匹配博文内容、作者昵称）
+        :param exact_match: 是否精准匹配（默认 false）：false 模糊匹配，
+            true 关键词作为完整短语必须包含在博文内容或作者昵称中
+        :param page: 页码，从 1 开始，默认 1
+        :param size: 每页条数，默认 20，最大 50
+        :param sort: 排序方式：综合（默认）/最新/最多点赞/最多评论/最多转发
+        :return: 搜索结果字典，包含 total/page/size/list；
+            list 元素含 opusId/text/nickname/publishTime 等
+        """
+        data: Dict[str, Any] = {"keyword": keyword, "page": page, "size": size}
+        if exact_match is not None:
+            data["exactMatch"] = exact_match
+        if sort is not None:
+            data["sort"] = sort
+        return self._client.post("/story/api/wbAllData/searchWork", data=data, source=source)
