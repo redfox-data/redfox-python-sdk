@@ -3,7 +3,7 @@
 from .client import RedFoxClient, AsyncRedFoxClient
 from .exceptions import RedFoxAPIError, RedFoxAuthError, RedFoxRateLimitError
 
-__version__ = "0.7.12"
+__version__ = "0.7.13"
 __all__ = [
     "RedFoxClient",
     "AsyncRedFoxClient",

@@ -59,6 +59,23 @@ class XiaohongshuAPI:
             "/story/api/xhsUser/queryAccountDetail", data=data, source=source
         )
 
+    def get_account_verified(
+        self,
+        user_id: str,
+        source: str = "获取小红书账号认证信息-SDK",
+    ) -> dict:
+        """
+        获取小红书账号是否认证（实时）
+
+        :param user_id: 小红书用户 ID（必填）
+        :return: 认证信息字典，verified=是否认证，verifyType=2企业/1个人认证/0普通用户
+        """
+        return self._client.post(
+            "/story/api/xhs/ability/accountVerified",
+            data={"userId": user_id},
+            source=source,
+        )
+
     # ─── 作品相关 ───────────────────────────────────────────
 
     def search_articles(

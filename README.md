@@ -124,7 +124,7 @@ result = client.ai_search.kimi_result(task_id=task["taskId"])
 | 平台 | 模块 | 方法数 | 说明 |
 |------|------|--------|------|
 | 📱 抖音 | `client.douyin` | 16 | 作品/账号搜索（优质库+广域库）、账号信息、作品详情、AI作品搜索、热榜/飙升榜、热门账号、视频提文案 |
-| 📕 小红书 | `client.xiaohongshu` | 15 | 笔记/账号搜索、账号信息、笔记详情、作品列表、AI笔记搜索、评论、日榜/周榜/黑马榜、热门账号、爆款洞察、视频提文案 |
+| 📕 小红书 | `client.xiaohongshu` | 16 | 笔记/账号搜索、账号信息、账号认证查询、笔记详情、作品列表、AI笔记搜索、评论、日榜/周榜/黑马榜、热门账号、爆款洞察、视频提文案 |
 | 💬 公众号 | `client.wechat` | 18 | 文章/账号搜索（优质库+广域库）、账号信息、文章详情、作品列表、AI文章搜索、10W+榜、原创榜、实力榜、阅读增长榜、头条增长榜、文章实时详情 |
 | 📺 B站 | `client.bilibili` | 9 | 视频搜索、UP主搜索、UP主信息、UP主作品、视频详情、音频提取、视频提文案、字幕提取 |
 | 📰 今日头条 | `client.toutiao` | 7 | 内容搜索、作品详情、作品评论、账号搜索、账号作品列表、账号详情、token转uid |
@@ -203,6 +203,9 @@ client.xiaohongshu.search_users(keyword="旅行", offset=0)
 
 # 获取博主信息
 client.xiaohongshu.get_account(account_id="5e1e4c8c0000000001023027")
+
+# 查询账号是否认证（实时）
+client.xiaohongshu.get_account_verified(user_id="5a73c5fa4eacab4c4ccc9778")
 
 # 获取笔记详情（支持 work_id 或 work_link）
 client.xiaohongshu.get_work(work_id="6a2ac3020000000035022d8e")
