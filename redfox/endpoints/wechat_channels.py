@@ -151,6 +151,17 @@ class WechatChannelsAPI:
             "/story/api/sph/ability/objectIdToVideoUrl", data={"objectId": object_id}, source=source
         )
 
+    def channel_id_to_finder(self, channel_id: str, source: str = "视频号ID转finder-SDK") -> dict:
+        """
+        视频号 ID 转 finder username
+
+        :param channel_id: 视频号 ID（sph 开头的短号，必填），如 sphi9BjV8GK0Zsl
+        :return: 包含 channelId、username、nickname、desc 字段的字典
+        """
+        return self._client.post(
+            "/story/api/sph/ability/channelIdToFinder", data={"channelId": channel_id}, source=source
+        )
+
     # ─── 链接提文案 ─────────────────────────────────────────
 
     def transcript_submit(self, url: str, source: str = "微信视频号视频字幕/文案提取-SDK") -> dict:

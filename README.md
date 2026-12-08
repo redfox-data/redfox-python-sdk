@@ -124,13 +124,13 @@ result = client.ai_search.kimi_result(task_id=task["taskId"])
 | 平台 | 模块 | 方法数 | 说明 |
 |------|------|--------|------|
 | 📱 抖音 | `client.douyin` | 16 | 作品/账号搜索（优质库+广域库）、账号信息、作品详情、AI作品搜索、热榜/飙升榜、热门账号、视频提文案 |
-| 📕 小红书 | `client.xiaohongshu` | 16 | 笔记/账号搜索、账号信息、账号认证查询、笔记详情、作品列表、AI笔记搜索、评论、日榜/周榜/黑马榜、热门账号、爆款洞察、视频提文案 |
+| 📕 小红书 | `client.xiaohongshu` | 17 | 笔记/账号搜索、账号信息、账号认证查询、笔记详情、笔记实时详情（可打开链接）、作品列表、AI笔记搜索、评论、日榜/周榜/黑马榜、热门账号、爆款洞察、视频提文案 |
 | 💬 公众号 | `client.wechat` | 18 | 文章/账号搜索（优质库+广域库）、账号信息、文章详情、作品列表、AI文章搜索、10W+榜、原创榜、实力榜、阅读增长榜、头条增长榜、文章实时详情 |
 | 📺 B站 | `client.bilibili` | 9 | 视频搜索、UP主搜索、UP主信息、UP主作品、视频详情、音频提取、视频提文案、字幕提取 |
 | 📰 今日头条 | `client.toutiao` | 7 | 内容搜索、作品详情、作品评论、账号搜索、账号作品列表、账号详情、token转uid |
 | 🎵 TikTok | `client.tiktok` | 10 | 用户搜索、视频搜索、作品详情、用户作品、用户喜欢作品、关注列表、话题搜索、话题作品、视频评论、评论回复 |
 | 🎬 快手 | `client.kuaishou` | 6 | 作品搜索、作品详情、账号作品、账号搜索、视频提文案 |
-| 💚 视频号 | `client.wechat_channels` | 11 | 作品搜索、作品详情、账号作品、链接实时详情、账号搜索、链接提文案、eid/objectId 链接转换 |
+| 💚 视频号 | `client.wechat_channels` | 12 | 作品搜索、作品详情、账号作品、链接实时详情、账号搜索、链接提文案、eid/objectId 链接转换、视频号ID转finder |
 | ▶️ YouTube | `client.youtube` | 5 | 视频搜索、视频详情、视频评论、视频提文案（字幕提取）、字幕详情 |
 | 🐦 X (Twitter) | `client.twitter` | 7 | 推文搜索、推文详情、用户信息、推文评论、关注列表、用户发帖、热门账号榜 |
 | 📸 Instagram | `client.instagram` | 4 | 综合搜索、帖子详情、帖子评论、用户信息 |
@@ -209,6 +209,9 @@ client.xiaohongshu.get_account_verified(user_id="5a73c5fa4eacab4c4ccc9778")
 
 # 获取笔记详情（支持 work_id 或 work_link）
 client.xiaohongshu.get_work(work_id="6a2ac3020000000035022d8e")
+
+# 获取笔记详情（实时，返回可打开的笔记链接，仅支持付费积分）
+client.xiaohongshu.get_work_realtime(url="https://www.xiaohongshu.com/explore/6ad6dcb8000000002900db92")
 
 # 获取博主作品列表
 client.xiaohongshu.get_user_works(red_id="nxpt260212", offset=0)
@@ -308,6 +311,9 @@ client.wechat_channels.object_id_to_short_url(object_id="14964503453899164167")
 
 # objectId 转视频下载链接（返回标题、封面、下载地址）
 client.wechat_channels.object_id_to_video_url(object_id="14964503453899164167")
+
+# 视频号ID转finder username
+client.wechat_channels.channel_id_to_finder(channel_id="sphi9BjV8GK0Zsl")
 ```
 
 ### B站

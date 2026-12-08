@@ -130,6 +130,26 @@ class XiaohongshuAPI:
             "/story/api/xhsUser/queryWorkDetail", data=data, source=source
         )
 
+    def get_work_realtime(
+        self,
+        url: str,
+        source: str = "获取小红书作品详情实时-SDK",
+    ) -> dict:
+        """
+        获取小红书作品详情（实时），返回可打开笔记链接
+
+        返回的笔记链接带有 xsec_token 值，可直接在浏览器打开；其他接口返回的链接均无此值。
+        仅支持付费积分调用。
+
+        :param url: 笔记 URL 或笔记 ID（必填），如 https://www.xiaohongshu.com/explore/6ad6dcb8000000002900db92
+        :return: 包含 post（id、url、content、author、engagement、flags 等）的字典
+        """
+        return self._client.post(
+            "/story/api/xhs/ability/new/noteDetail",
+            data={"url": url},
+            source=source,
+        )
+
     def get_user_works(
         self,
         red_id: str = None,
