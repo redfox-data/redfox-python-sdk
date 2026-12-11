@@ -259,6 +259,54 @@ class XiaohongshuAPI:
 
     # ─── 榜单 ───────────────────────────────────────────
 
+    def get_hot_topics(
+        self,
+        keyword: str = None,
+        sort: str = None,
+        page: int = 1,
+        source: str = "获取小红书热点信息-SDK",
+    ) -> dict:
+        """
+        获取小红书热点信息
+
+        红狐根据多设备请求大部分热点做了排序，可传 sort=hotView 按热度排序进行热点排名。
+
+        :param keyword: 关键词，按热点名称模糊匹配（可选，不传则根据排序方式拉取）
+        :param sort: 排序字段：updateTime/hotView，默认 updateTime（按更新时间倒序）
+        :param page: 页码，从 1 开始，默认 1
+        :return: 热点列表字典，list 每项含 hotId/hotName/hotView/updateTime 等
+        """
+        data: Dict[str, Any] = {"page": page}
+        if keyword is not None:
+            data["keyword"] = keyword
+        if sort is not None:
+            data["sort"] = sort
+        return self._client.post("/story/api/xhsHotWork/hotList", data=data, source=source)
+
+    def get_hot_topic_works(
+        self,
+        hot_id: str,
+        sort: str = None,
+        page: int = 1,
+        source: str = "查询小红书热点作品列表-SDK",
+    ) -> dict:
+        """
+        查询小红书热点作品列表
+
+        根据小红书热点查询对应热点下的作品；作品热点可能会变动，同一作品上下午可能归属不同热点。
+
+        :param hot_id: 热点 ID（必填，由 get_hot_topics 返回的 hotId）
+        :param sort: 排序字段：publishTime/likeNum，默认 likeNum（按点赞数倒序）
+        :param page: 页码，从 1 开始，默认 1
+        :return: 作品列表字典，list 每项含 opusId/uid/title/likeNum/publishTime 等
+        """
+        data: Dict[str, Any] = {"hotId": hot_id, "page": page}
+        if sort is not None:
+            data["sort"] = sort
+        return self._client.post(
+            "/story/api/xhsHotWork/hotOpusList", data=data, source=source
+        )
+
     def get_daily_hot_rank(self, rank_date: str, category: str, source: str = "小红书每日爆款笔记榜单-SDK") -> dict:
         """
         小红书每日爆款笔记榜单

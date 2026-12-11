@@ -124,7 +124,7 @@ result = client.ai_search.kimi_result(task_id=task["taskId"])
 | 平台 | 模块 | 方法数 | 说明 |
 |------|------|--------|------|
 | 📱 抖音 | `client.douyin` | 16 | 作品/账号搜索（优质库+广域库）、账号信息、作品详情、AI作品搜索、热榜/飙升榜、热门账号、视频提文案 |
-| 📕 小红书 | `client.xiaohongshu` | 17 | 笔记/账号搜索、账号信息、账号认证查询、笔记详情、笔记实时详情（可打开链接）、作品列表、AI笔记搜索、评论、日榜/周榜/黑马榜、热门账号、爆款洞察、视频提文案 |
+| 📕 小红书 | `client.xiaohongshu` | 19 | 笔记/账号搜索、账号信息、账号认证查询、笔记详情、笔记实时详情（可打开链接）、作品列表、AI笔记搜索、评论、日榜/周榜/黑马榜、热门账号、爆款洞察、热点信息及热点作品、视频提文案 |
 | 💬 公众号 | `client.wechat` | 18 | 文章/账号搜索（优质库+广域库）、账号信息、文章详情、作品列表、AI文章搜索、10W+榜、原创榜、实力榜、阅读增长榜、头条增长榜、文章实时详情 |
 | 📺 B站 | `client.bilibili` | 9 | 视频搜索、UP主搜索、UP主信息、UP主作品、视频详情、音频提取、视频提文案、字幕提取 |
 | 📰 今日头条 | `client.toutiao` | 7 | 内容搜索、作品详情、作品评论、账号搜索、账号作品列表、账号详情、token转uid |
@@ -147,7 +147,7 @@ result = client.ai_search.kimi_result(task_id=task["taskId"])
 | 🖼️ GPT 图片 | `client.gpt_image` | 4 | GPT-Image-2/2.5 图片生成及结果查询 |
 | 🍌 Gemini 图片 | `client.gemini_image` | 2 | Nano Banana 2.1 图片生成、结果查询 |
 | 🎨 豆包图片 | `client.doubao_image` | 4 | Pro/Lite 图片生成及查询 |
-| 🎬 豆包视频 | `client.doubao_video` | 4 | Seedance 2.0 视频生成及结果查询（新旧端点） |
+| 🎬 豆包视频 | `client.doubao_video` | 6 | Seedance 2.0/2.5 视频生成及结果查询（新旧端点） |
 | 🔍 AI 搜索 | `client.ai_search` | 17 | Kimi/豆包/Deepseek/元宝/千问/百度 搜索、Kimi K3、豆包/千问商品卡搜索 |
 | 🛠️ 通用工具 | `client.tools` | 15 | 多平台短视频去水印下载、图片/素材上传、多平台违禁词查询、视频播放链接提文案 |
 | 💰 账户 | `client.account` | 2 | 余额查询、接口调用记录查询 |
@@ -229,6 +229,10 @@ client.xiaohongshu.get_weekly_hot_rank(rank_date="2026-08-20", category="综合�
 client.xiaohongshu.get_hot_accounts(date_type=1, rank_date="2026-08-20", type="综合全部")
 client.xiaohongshu.search_hot_notes(keyword="穿搭", start_date="2026-08-01", end_date="2026-08-20")
 client.xiaohongshu.get_dark_horse_notes(category="美妆", start_date="2026-08-01")
+
+# ─── 热点 ───
+topics = client.xiaohongshu.get_hot_topics(sort="hotView", page=1)     # 热点信息（可传 keyword 模糊匹配）
+works = client.xiaohongshu.get_hot_topic_works(hot_id=topics["list"][0]["hotId"], page=1)  # 热点下的作品列表
 
 # ─── 视频提文案 ───
 task = client.xiaohongshu.transcript_submit(url="https://www.xiaohongshu.com/explore/xxx")
@@ -742,6 +746,29 @@ task = client.doubao_video.seedance_submit(
     aspect_ratio="adaptive",
     duration=5,
     image_with_roles=[{"url": "https://example.com/photo.jpg", "role": "first_frame"}],
+)
+```
+
+### Seedance 2.5 视频生成
+
+```python
+# 文生视频
+task = client.doubao_video.seedance25_submit(
+    prompt="一只猫在森林小径上漫步，吉卜力风格，丁达尔光束",
+    video_operation="generate",
+    aspect_ratio="16:9",
+    duration=5,
+    resolution="720p",
+    generate_audio=True,
+)
+result = client.doubao_video.seedance25_result(task_id=task["taskId"])
+
+# 多模态参考生视频（参考图 + 参考视频）
+task = client.doubao_video.seedance25_submit(
+    prompt="参考图片1与视频1，保持主体一致",
+    duration=5,
+    image_with_roles=[{"url": "https://example.com/photo.jpg", "role": "reference_image"}],
+    video_with_roles=[{"url": "https://example.com/clip.mp4", "role": "reference_video"}],
 )
 ```
 

@@ -143,3 +143,106 @@ class DoubaoVideoAPI:
             data={"taskId": task_id},
             source=source,
         )
+
+    # ─── Seedance 2.5 ────────────────────────────────────────
+
+    def seedance25_submit(
+        self,
+        prompt: str,
+        video_operation: str = None,
+        duration: int = None,
+        aspect_ratio: str = None,
+        image_urls: Optional[List[str]] = None,
+        image_with_roles: Optional[List[Dict[str, Any]]] = None,
+        video_with_roles: Optional[List[Dict[str, Any]]] = None,
+        audio_with_roles: Optional[List[Dict[str, Any]]] = None,
+        resolution: str = None,
+        output_format: str = None,
+        generate_audio: bool = None,
+        return_last_frame: bool = None,
+        seed: int = None,
+        watermark: bool = None,
+        tools: Optional[List[Dict[str, Any]]] = None,
+        source: str = "提交 Seedance 2.5 视频生成任务-SDK",
+    ) -> dict:
+        """
+        提交 Seedance 2.5 视频生成任务
+
+        支持文生视频、首帧/首尾帧图生视频、视频编辑、视频延长、多模态参考生视频。
+        积分按分辨率×时长动态扣除（480p=25积分/秒、720p=50积分/秒、1080p=100积分/秒、4k=180积分/秒）。
+
+        :param prompt: 视频内容描述（必填），引用素材时使用"图片1""视频1""音频1"等标签
+        :param video_operation: 视频业务类型：generate（生成）、edit（编辑）、extend（延长），默认 generate；
+            edit 与 extend 至少需要一个 videoWithRoles；edit 只能使用 duration=-1
+        :param duration: 输出视频时长（秒），范围 4-30，-1 表示模型自动选择；
+            未传或 -1 时按最大 30 秒预扣，完成时按实际时长退还差额
+        :param aspect_ratio: 视频宽高比：21:9、16:9、4:3、1:1、3:4、9:16、adaptive；
+            edit、extend 以及含 first_frame/last_frame 的首帧/首尾帧任务统一使用 adaptive
+        :param image_urls: 兼容模式的图片 URL 数组，均按 reference_image 处理，不会作为首帧或尾帧；
+            不能与 image_with_roles 同时传
+        :param image_with_roles: 带角色的图片数组（最多 30 张），每项如
+            {"url": "图片URL", "role": "first_frame/last_frame/reference_image",
+             "realAvatarGroupId": "真人形象认证组ID"}；
+            首尾帧模式与参考图模式不能混用
+        :param video_with_roles: 参考视频数组（最多 10 段），每项如
+            {"url": "视频URL", "role": "reference_video"}
+        :param audio_with_roles: 参考音频数组（最多 10 段），每项如
+            {"url": "音频URL", "role": "reference_audio"}
+        :param resolution: 视频分辨率：480p、720p、1080p、4k（输出帧率 24fps）
+        :param output_format: 输出格式：mp4、mov，默认 mp4
+        :param generate_audio: 是否生成同步音频，默认 true
+        :param return_last_frame: 是否返回生成视频的尾帧图像，默认 false
+        :param seed: 随机种子，取值范围 [-1, 2^32-1]
+        :param watermark: 是否在生成视频中添加水印，默认 false
+        :param tools: 可选工具列表，如 [{"type": "web_search"}]；
+            仅适用于纯文生视频，不能与图片/视频/音频输入同时使用
+        :return: 含 taskId 的字典
+        """
+        data: Dict[str, Any] = {"prompt": prompt}
+        if video_operation is not None:
+            data["videoOperation"] = video_operation
+        if duration is not None:
+            data["duration"] = duration
+        if aspect_ratio is not None:
+            data["aspectRatio"] = aspect_ratio
+        if image_urls is not None:
+            data["imageUrls"] = image_urls
+        if image_with_roles is not None:
+            data["imageWithRoles"] = image_with_roles
+        if video_with_roles is not None:
+            data["videoWithRoles"] = video_with_roles
+        if audio_with_roles is not None:
+            data["audioWithRoles"] = audio_with_roles
+        if resolution is not None:
+            data["resolution"] = resolution
+        if output_format is not None:
+            data["outputFormat"] = output_format
+        if generate_audio is not None:
+            data["generateAudio"] = generate_audio
+        if return_last_frame is not None:
+            data["returnLastFrame"] = return_last_frame
+        if seed is not None:
+            data["seed"] = seed
+        if watermark is not None:
+            data["watermark"] = watermark
+        if tools is not None:
+            data["tools"] = tools
+        return self._client.post(
+            "/story/api/parseWork/videoGen/seedance25Submit", data=data, source=source
+        )
+
+    def seedance25_result(
+        self, task_id: str, source: str = "查询 Seedance 2.5 视频生成结果-SDK"
+    ) -> dict:
+        """
+        查询 Seedance 2.5 视频生成结果
+
+        :param task_id: 任务 ID（由 seedance25_submit 返回）
+        :return: 视频生成结果字典，包含 status/progress/videoUrl/lastFrameUrl 等，
+                 status 取值 completed/processing/failed；视频 URL 会自动转存到 OSS
+        """
+        return self._client.post(
+            "/story/api/parseWork/videoGen/seedance25Result",
+            data={"taskId": task_id},
+            source=source,
+        )
