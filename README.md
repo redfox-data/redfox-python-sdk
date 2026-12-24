@@ -132,7 +132,7 @@ result = client.ai_search.kimi_result(task_id=task["taskId"])
 | 🎬 快手 | `client.kuaishou` | 6 | 作品搜索、作品详情、账号作品、账号搜索、视频提文案 |
 | 💚 视频号 | `client.wechat_channels` | 12 | 作品搜索、作品详情、账号作品、链接实时详情、账号搜索、链接提文案、eid/objectId 链接转换、视频号ID转finder |
 | ▶️ YouTube | `client.youtube` | 5 | 视频搜索、视频详情、视频评论、视频提文案（字幕提取）、字幕详情 |
-| 🐦 X (Twitter) | `client.twitter` | 7 | 推文搜索、推文详情、用户信息、推文评论、关注列表、用户发帖、热门账号榜 |
+| 🐦 X (Twitter) | `client.twitter` | 8 | 推文搜索、推文详情、用户信息、推文评论、关注列表、用户发帖、热门账号榜、作品近7天浏览量榜 |
 | 📸 Instagram | `client.instagram` | 4 | 综合搜索、帖子详情、帖子评论、用户信息 |
 | 👥 Facebook | `client.facebook` | 4 | 主页信息、主页帖子列表、帖子详情、帖子评论 |
 | 🛒 Amazon | `client.amazon` | 4 | 关键词搜索商品、商品详情、商品评论、竞品卖家报价 |
@@ -449,6 +449,9 @@ client.twitter.get_user_works(screen_name="elonmusk")
 
 # X 热门账号榜（rank_date 必填，支持性别/行业筛选）
 client.twitter.get_hot_account_rank(rank_date="2026-09-23", page_num=1, gender="all")
+
+# X 作品近7天浏览量榜（stat_date 必填，数据最早 2026-12-22，每页 20 条最多 5 页）
+client.twitter.get_week_work_rank(stat_date="2026-12-23", page=1)
 ```
 
 ### Instagram
