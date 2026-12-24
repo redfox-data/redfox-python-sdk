@@ -316,7 +316,7 @@ class DouyinAPI:
         source: str = "抖音每日点赞飙升榜-SDK",
     ) -> dict:
         """
-        抖音每日点赞猟升榜
+        抖音每日点赞飙升榜
 
         :param type: 分类展示名称：小剧场 财富理财 二次元 美食 旅行 等；为空或"全部"时查询全部分类
         :param start_time: 榜单日期，格式 yyyy-MM-dd（不传则默认昨日，每日 16 点更新昨日数据）
@@ -336,7 +336,7 @@ class DouyinAPI:
         source: str = "抖音七日点赞飙升榜-SDK",
     ) -> dict:
         """
-        抖音七日点赞猟升榜
+        抖音七日点赞飙升榜
 
         :param type: 分类展示名称：小剧场 财富理财 二次元 美食 旅行 等；为空或"全部"时查询全部分类
         :param start_time: 榜单日期，格式 yyyy-MM-dd（不传则默认昨日，每日 16:30 更新昨日数据）
