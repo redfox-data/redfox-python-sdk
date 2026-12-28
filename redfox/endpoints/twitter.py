@@ -172,3 +172,22 @@ class TwitterAPI:
         """
         data: Dict[str, Any] = {"statDate": stat_date, "page": page}
         return self._client.post("/story/api/xrank/weekWork/rankList", data=data, source=source)
+
+    def get_week_work_rank_new(
+        self,
+        stat_date: str,
+        page: int = 1,
+        source: str = "X 作品近7天浏览量榜单-SDK",
+    ) -> dict:
+        """
+        X 作品近 7 天浏览量榜单
+
+        分页查询当日榜单，按排名升序返回；每页固定 20 条，最多 5 页。
+        数据最早时间为 2026-12-22。
+
+        :param stat_date: 统计日期，格式 "YYYY-MM-DD"（必填）
+        :param page: 页码，从 1 开始，最大 5
+        :return: 榜单字典，含 total、totalPage、list
+        """
+        data: Dict[str, Any] = {"statDate": stat_date, "page": page}
+        return self._client.post("/story/api/xrank/weekWork/rankListNew", data=data, source=source)
