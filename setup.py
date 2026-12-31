@@ -2,8 +2,8 @@ from setuptools import setup, find_packages
 
 setup(
     name="redfox-python-sdk",
-    version="0.7.17",
-    description="RedFox 红狐数据平台 Python SDK — 同步+异步双客户端，自动重试，零配置",
+    version="0.7.18",
+    description="RedFox 红狐数据平台 Python SDK — 同步+异步双客户端，默认安全超时，零配置",
     long_description=open("README.md", encoding="utf-8").read(),
     long_description_content_type="text/markdown",
     author="RedFox",

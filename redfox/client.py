@@ -178,14 +178,14 @@ class RedFoxClient(_RequestMixin):
 
     :param api_key: RedFox API Key。不传则从环境变量 ``REDFOX_API_KEY`` 读取
     :param base_url: API 基础地址，默认 https://redfox.hk
-    :param timeout: 请求超时（秒），默认 30
-    :param max_retries: 最大重试次数（指数退避），默认 3
+    :param timeout: 请求超时（秒），默认 300（5 分钟）
+    :param max_retries: 最大重试次数（指数退避），默认 0，避免结果未知时重复提交计费请求
     :param backoff_factor: 退避基础因子，默认 0.5
     """
 
     DEFAULT_BASE_URL = "https://redfox.hk"
-    DEFAULT_TIMEOUT = 30
-    DEFAULT_MAX_RETRIES = 3
+    DEFAULT_TIMEOUT = 300
+    DEFAULT_MAX_RETRIES = 0
     DEFAULT_BACKOFF_FACTOR = 0.5
 
     def __init__(
@@ -407,14 +407,14 @@ class AsyncRedFoxClient(_RequestMixin):
 
     :param api_key: RedFox API Key。不传则从环境变量 ``REDFOX_API_KEY`` 读取
     :param base_url: API 基础地址，默认 https://redfox.hk
-    :param timeout: 请求超时（秒），默认 30
-    :param max_retries: 最大重试次数（指数退避），默认 3
+    :param timeout: 请求超时（秒），默认 300（5 分钟）
+    :param max_retries: 最大重试次数（指数退避），默认 0，避免结果未知时重复提交计费请求
     :param backoff_factor: 退避基础因子，默认 0.5
     """
 
     DEFAULT_BASE_URL = "https://redfox.hk"
-    DEFAULT_TIMEOUT = 30
-    DEFAULT_MAX_RETRIES = 3
+    DEFAULT_TIMEOUT = 300
+    DEFAULT_MAX_RETRIES = 0
     DEFAULT_BACKOFF_FACTOR = 0.5
 
     def __init__(

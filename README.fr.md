@@ -42,7 +42,7 @@ SDK Python [RedFoxHub](https://redfox.hk/?source=github), fournissant des API d'
 ## Fonctionnalités du SDK
 
 - **Zéro Configuration** — Définissez `REDFOX_API_KEY` et commencez à coder. Paramètres plats, sans objet de configuration.
-- **Retry Exponentiel** — Retry automatique avec jitter sur timeout réseau, erreurs 5xx, limite de débit 429.
+- **Pas de nouvelle tentative automatique par défaut** — Le délai d’attente par défaut est de 5 minutes (300 secondes). Pour éviter les requêtes facturables en double lorsque le résultat est incertain, les nouvelles tentatives sont désactivées sauf activation explicite avec `max_retries`.
 - **Clients Sync + Async** — `RedFoxClient` et `AsyncRedFoxClient` avec une API totalement identique.
 - **Upload de Fichiers** — Upload multipart intégré, supportant chemins de fichiers / bytes / objets fichiers.
 - **Exceptions Structurées** — `RedFoxAuthError` / `RedFoxRateLimitError` / `RedFoxAPIError` avec contexte de débogage complet.

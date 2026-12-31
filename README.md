@@ -42,7 +42,7 @@
 ## SDK 核心特性
 
 - **零配置** — 设置环境变量 `REDFOX_API_KEY` 即可使用，无需配置对象，扁平化参数
-- **指数退避自动重试** — 网络超时、服务端 5xx、限流 429 自动重试（含随机抖动防惊群）
+- **默认不自动重试** — 默认超时 5 分钟（300 秒）；为避免结果未知时重复提交计费请求，默认不重试。可通过 `max_retries` 显式开启重试。
 - **同步 + 异步双客户端** — `RedFoxClient` 与 `AsyncRedFoxClient`，API 完全一致
 - **文件上传** — 内置 multipart 上传，支持文件路径 / bytes / 文件对象
 - **结构化异常** — `RedFoxAuthError` / `RedFoxRateLimitError` / `RedFoxAPIError`，含完整调试上下文

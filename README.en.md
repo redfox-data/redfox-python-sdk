@@ -42,7 +42,7 @@
 ## SDK Core Features
 
 - **Zero Config** — Set `REDFOX_API_KEY` environment variable and start coding. Flat parameters, no config objects.
-- **Exponential Backoff Retry** — Automatic retry with jitter on network timeout, server 5xx, rate limit 429.
+- **No Automatic Retries by Default** — The default timeout is 5 minutes (300 seconds). To avoid duplicate billable requests when the outcome is unknown, retries are disabled unless explicitly enabled with `max_retries`.
 - **Sync + Async Dual Clients** — `RedFoxClient` and `AsyncRedFoxClient` with fully identical API.
 - **File Upload** — Built-in multipart upload supporting file paths / bytes / file objects.
 - **Structured Exceptions** — `RedFoxAuthError` / `RedFoxRateLimitError` / `RedFoxAPIError` with full debug context.
